@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioLink</title>
+    <meta charset="UTF-8">
+    <title>BioLink - Cristiano Ronaldo</title>
+    <!-- Linha que conecta o CSS externo ao HTML -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="card">
+        <img src="https://pbs.twimg.com/media/HOPjAhbbkAAuLdS.jpg" alt="Cristiano Ronaldo" class="profile-img">
+
+        <h1>Cristiano Ronaldo</h1>
+        <p class="bio">Astro português, campeão da Eurocopa, multicampeão por Real Madrid e
+            Manchester United, e maior artilheiro da história do futebol em jogos oficiais.</p>
+
+
+
+
+
+
+        <!-- Tag de áudio (certifique-se de colocar o nome correto do seu arquivo) -->
+        <audio id="meuAudio" src="/WhatsApp Audio 2026-08-04 at 19.20.25.mpeg"></audio>
+
+        <!-- Player Minimalista -->
+        <div class="audio-card">
+            <button class="play-btn-main" id="playPauseBtn" onclick="alternarPlay()">
+                <span id="playIcon">▶</span>
+            </button>
+
+            <div class="audio-info">
+                <div class="audio-title">Ouvir Narração</div>
+                <div class="progress-container" onclick="definirPosicao(event)">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <div class="time-display">
+                    <span id="currentTime">00:00</span> / <span id="duration">00:00</span>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            const audio = document.getElementById("meuAudio");
+            const playPauseBtn = document.getElementById("playPauseBtn");
+            const playIcon = document.getElementById("playIcon");
+            const progressBar = document.getElementById("progressBar");
+            const currentTimeEl = document.getElementById("currentTime");
+            const durationEl = document.getElementById("duration");
+
+            function alternarPlay() {
+                if (audio.paused) {
+                    audio.play();
+                    playIcon.innerText = "❚❚";
+                    playPauseBtn.classList.add("playing");
+                } else {
+                    audio.pause();
+                    playIcon.innerText = "▶";
+                    playPauseBtn.classList.remove("playing");
+                }
+            }
+
+            audio.addEventListener("timeupdate", () => {
+                const percent = (audio.currentTime / audio.duration) * 100;
+                progressBar.style.width = (percent || 0) + "%";
+
+                currentTimeEl.innerText = formatarTempo(audio.currentTime);
+                if (audio.duration) {
+                    durationEl.innerText = formatarTempo(audio.duration);
+                }
+            });
+
+            function definirPosicao(e) {
+                const container = e.currentTarget;
+                const clickX = e.offsetX;
+                const width = container.clientWidth;
+                audio.currentTime = (clickX / width) * audio.duration;
+            }
+
+            function formatarTempo(segundos) {
+                const min = Math.floor(segundos / 60);
+                const seg = Math.floor(segundos % 60);
+                return `${min < 10 ? '0' : ''}${min}:${seg < 10 ? '0' : ''}${seg}`;
+            }
+        </script>
+
+
+
+
+
+
+        <h2>Cinco momentos<br> importantes de sua vida</h2>
+
+        <div class="links-container">
+            <a href="/Infância e Início Familiar na Madeira.html" class="btn-link">Infância e Início Familiar na
+                Madeira</a>
+            <a href="/A Explosão Global no Manchester United.html" class="btn-link">A Explosão Global no Manchester
+                United</a>
+            <a href="/A Era do Dominío Absoluto no Real Madrid.html" class="btn-link">A Era do Domínio Absoluto no Real
+                Madrid</a>
+            <a href="/A Conquista da Eurocopa 2016 com Portugal.html" class="btn-link">A Conquista da Eurocopa 2016 com
+                Portugal</a>
+            <a href="/Novos Desafios Globais e o Recorde de Gols.html" class="btn-link">Novos Desafios Globais e o
+                Recorde de Gols</a>
+        </div>
+    </div>
+</body>
+
+</html>
